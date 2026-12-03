@@ -12,5 +12,7 @@
             "filePath": "pw-backend\\app.py",
             "color": "foldercolorizer.color_00d7ff"
         }
-    ]
+    ],
+    "python-envs.defaultEnvManager": "ms-python.python:system",
+    "python-envs.pythonProjects": []
 }
