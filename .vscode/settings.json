@@ -1,0 +1,16 @@
+{
+    "folder-color.pathColors": [
+        {
+            "filePath": "pw-backend\\templates\\index.html",
+            "color": "foldercolorizer.color_d70000"
+        },
+        {
+            "filePath": "pw-backend\\static\\style.css",
+            "color": "foldercolorizer.color_ff00ff"
+        },
+        {
+            "filePath": "pw-backend\\app.py",
+            "color": "foldercolorizer.color_00d7ff"
+        }
+    ]
+}
