@@ -10,39 +10,12 @@
 </head>
 <body>
 
-    <h1>{{ titulo }}</h1>
+    <h1>Minhas imagens</h1>
 
-    <p>{{ mensagem }}</p>
-
-    <table>
-    <thead>
-        <tr>
-            <th>Tecnologia</th>
-            <th>Camada</th>
-            <th>Status</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td>Python + Flask</td>
-            <td>Back-end</td>
-            <td>Ativo</td>
-        </tr>
-        <tr>
-            <td>HTML5 + Jinja2</td>
-            <td>Templates</td>
-            <td>Ativo</td>
-        </tr>
-        <tr>
-            <td>CSS3</td>
-            <td>Estilização (Static)</td>
-            <td>Ativo</td>
-        </tr>
-    </tbody>
-    </table>
-    <footer>Feito por {{ autor }}</footer>
-    
-
+    <div class="galeria">
+        <img src="{{ url_for('static', filename='IMG/M4 GT3.jpg') }}"   alt="">
+        <img src="{{ url_for('static', filename='IMG/911.jpg')}}" alt="">
+     </div>
 
 </body>
 </html>
