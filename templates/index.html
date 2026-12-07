@@ -1,21 +1,51 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ titulo }}</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css')}}">
+    <title>Calculadora</title>
+    <link rel="stylesheet Flask" href="{{ url_for('static', filename='style.css')}}">
 
 
 </head>
 <body>
 
-    <h1>Minhas imagens</h1>
+    <h1>Calculadora</h1>
 
-    <div class="galeria">
-        <img src="{{ url_for('static', filename='IMG/M4 GT3.jpg') }}"   alt="">
-        <img src="{{ url_for('static', filename='IMG/911.jpg')}}" alt="">
-     </div>
+    <form method="POST">
+        <div class="campo">
+            <label><strong>Primeiro Numero:</strong></label>
+            <br><br>
+            <input type="number" step="any" name="num1" required>
+        </div>
+        <div class="campo">
+            <label><strong>Operação:</strong></label>
+            <br><br>
+            <select name="operacao">
+                <option value="soma">Somar (+)</option>
+                <option value="subtracao">Subtrair (-)</option>
+                <option value="multiplicacao">Multiplicar (*)</option>
+                <option value="divisao">Dividir (/)</option>
+            </select>
+        </div>
+
+        <div class="campo">
+            <label><strong>Segundo Numero:</strong></label>
+            <br><br>
+            <input type="number" step="any" name="num2" required>
+        </div>
+        <button type="submit">Calcular</button>
+    </form>
+    {% if erro %}
+        <p class="erro">{{ erro }}</p>
+    {% endif %}
+       
+    {% if resultado is not none %}
+        <div class="resultado">
+            Resultado: <strong>{{ resultado }}</strong>
+        </div>
+        {% endif %}
+
 
 </body>
 </html>
