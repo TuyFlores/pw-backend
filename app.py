@@ -2,45 +2,27 @@ from flask import Flask, render_template, request, redirect, url_for
 
 app = Flask(__name__)
 
-cadastros =[]
-
-NOMES_CURSOS = {
-    "web": "Programa Web",
-    "ia": "Inteligencia Artificial",
-    "design": "Design"
-}
 
 @app.route("/")
 def Inicio():
     return redirect(url_for("cadastro"))
-    
+
 
 @app.route("/cadastro", methods=["GET", "POST"])
 def cadastro():
-    erro = None
-
     if request.method == "POST":
-        nome = request.form.get("nome", "").strip()
-        email = request.form.get("email", "").strip()
-        idade_str = request.form.get("idade", "").strip()
-        curso_codigo = request.form.get("curso", "").strip()
-    
-        if not nome or not email or not idade_str or curso_codigo not in NOMES_CURSOS:
-            erro = "Preencha todos os campos corretamente."
-        else:
-            idade = int(idade_str)
-            if idade < 14 or idade > 99:
-                erro = "A idade deve estar entra 14 a 99 anos."
-            else:
-                cadastros.append({
-                    "nome": nome,
-                    "email": email,
-                    "idade": idade,
-                    "curso": NOMES_CURSOS[curso_codigo]
-                })
-                return redirect(url_for("cadastro"))
-    
-    return render_template("cadastro.html", cadastros=cadastros, erro=erro)
+        nome = request.form["nome"]
+        email = request.form["email"]
+        idade = request.form["idade"]
+        curso = request.form["curso"]
 
+        return render_template(
+            "resultado.html",
+            nome=nome,
+            email=email,
+            idade=idade,
+            curso=curso
+        )
+    return render_template("cadastro.html")
 if __name__ == "__main__":
     app.run(debug=True)
