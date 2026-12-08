@@ -1,31 +1,46 @@
-from flask import Flask, render_template, request
+from flask import Flask, render_template, request, redirect, url_for
 
 app = Flask(__name__)
 
-@app.route("/", methods=["GET", "POST"])
-def Calculadora():
-    resultado = None
+cadastros =[]
+
+NOMES_CURSOS = {
+    "web": "Programa Web",
+    "ia": "Inteligencia Artificial",
+    "design": "Design"
+}
+
+@app.route("/")
+def Inicio():
+    return redirect(url_for("cadastro"))
+    
+
+@app.route("/cadastro", methods=["GET", "POST"])
+def cadastro():
     erro = None
 
     if request.method == "POST":
-        num1 = float(request.form.get("num1", 0))
-        num2 = float(request.form.get("num2", 0))
-        num3 = float(request.form.get("num3", 0))
-        operacao = request.form.get("operacao")
-
-        if operacao == "soma":
-            resultado = num1 + num2
-        elif operacao == "subtracao":
-            resultado = num1 - num2
-        elif operacao == "multiplicacao":
-            resultado = num1 * num2
-        elif operacao == "divisao":
-            if num2 == 0:
-                erro = "Não é possivel dividir por zero."
+        nome = request.form.get("nome", "").strip()
+        email = request.form.get("email", "").strip()
+        idade_str = request.form.get("idade", "").strip()
+        curso_codigo = request.form.get("curso", "").strip()
+    
+        if not nome or not email or not idade_str or curso_codigo not in NOMES_CURSOS:
+            erro = "Preencha todos os campos corretamente."
+        else:
+            idade = int(idade_str)
+            if idade < 14 or idade > 99:
+                erro = "A idade deve estar entra 14 a 99 anos."
             else:
-                resultado = num1 / num2
-
-    return render_template("index.html", resultado=resultado, erro=erro)
+                cadastros.append({
+                    "nome": nome,
+                    "email": email,
+                    "idade": idade,
+                    "curso": NOMES_CURSOS[curso_codigo]
+                })
+                return redirect(url_for("cadastro"))
+    
+    return render_template("cadastro.html", cadastros=cadastros, erro=erro)
 
 if __name__ == "__main__":
     app.run(debug=True)
