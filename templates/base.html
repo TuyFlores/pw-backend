@@ -3,13 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block titulo %}Sistema de cadastro{% endblock %}</title>
+    <title>{% block titulo %}Tier list de Games{% endblock %}</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css')}}">
 </head>
 <body>
+        
+    <nav class="navbar">
+        <a href="/">Catalogo & Busca</a>
+        <a href="/cadastro">+ Adicionar Game</a>
+    </nav>
 
     {% block conteudo %}{% endblock %}
 
-
+    
 </body>
 </html>

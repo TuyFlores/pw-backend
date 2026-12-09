@@ -3,33 +3,33 @@
 {% block titulo %}Cadastro{% enfblock %}
 
 {% block conteudo %}
-    <h1>Cadastro de Aluno</h1>
+    <h1>Adicionar Novo Game</h1>
 
     <form method="POST" action="/cadastro" class="formulario">
         <div class="campo">
-            <label for="nome"><strong>Nome Completo</strong></label>
+            <label for="nome">Nome do Game</label>
             <br><br>
-            <input type="text" id="nome" name="nome" required placeholder="Seu nome">
+            <input type="text" id="nome" name="nome" placeholder="Ex: Valorant, Minecraft...">
         </div>
         <div class="campo">
-            <label for="email"><strong>Email</strong></label>
-            <br><br>
-            <input type="text" id="email" name="emal" required placeholder="email@...">
+            <label for="genero">Genero</label>
+            <select name="genero" id="genero">
+                <option value="FPS / TIRO">FPS / Tiro</option>
+                <option value="RPG / Mundo Aberto">RPG / Mundo Aberto</option>
+                <option value="Ação / Aventura">Ação / Aventura</option>
+                <option value="Esportes / Corrida">Esportes / Corrida</option>
+                <option value="Sandbox / Sobrevivencia">Sandbox / Sobrevivencia</option>
+                <option value="MOBA / Estrategia">MOBA / Estrategia</option>
+            </select>
         </div>
         <div class="campo">
-            <label for="idade"><strong>Idade</strong></label>
-            <br><br>
-            <input type="text" id="idade" name="idade" required min="14" max="99">
+            <label for="plataforma">Plataforma</label>
+            <select name="plataforma" id="plataforma">
+                <option value="PC">PC</option>
+                <option value="PlayStation">PlayStation</option>
+                <option value="Xbox">Xbox</option>
+                <option value="Nintendo Switch">Nintendo Switch</option>
+            </select>
         </div>
-        <div class="campo">
-            <label for="curso"><strong>Curso</strong></label>
-            <br><br>
-           <select name="curso" id="curso">
-            <option value="web">Programação Web</option>
-            <option value="ia">Inteligencia Artificial</option>
-            <option value="design">Design</option>
-           </select>
-        </div>
-        <button type="submit" class="btn-enviar">Cadastrar</button>
     </form>
 {% endblock %}
